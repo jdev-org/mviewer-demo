@@ -34,7 +34,7 @@ mviewer.customControls.lycee = (function () {
           return {
             label: f.label,
             field: f.field,
-            values: f.values.split(","),
+            values: f.values.split(f.attributeseparator || ","),
             multiple: f.multiselection && f.multiselection == "true",
           };
         });
