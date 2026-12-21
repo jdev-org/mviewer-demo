@@ -15,7 +15,7 @@
 	<extensions>
         <extension type="component" id="filter" path="addons"/>
 	</extensions>
-	<mapoptions maxzoom="24" projection="EPSG:2154" center="719675,7012000" zoom="8" projextent="-20037508.342789244, -20037508.342789244, 20037508.342789244, 20037508.342789244"/>
+	<mapoptions maxzoom="18" projection="EPSG:3857" center="350158, 6433267" zoom="8" />
 	<olscompletion url="https://data.geopf.fr/geocodage/search/" type="ban" attribution="La recherche d'adresse est un service proposé par la geoplateforme IGN"/>
 	<searchparameters bbox="false" localities="true" features="false" static="false"/>
 	<baselayers style="gallery"><!-- style="default"||gallery" -->
