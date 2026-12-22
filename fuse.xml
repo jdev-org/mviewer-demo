@@ -31,5 +31,34 @@
                 fusesearchresult="{{nom}} ({{type_etabl}})"
                 attribution="Région Bretagne" />
         </theme>
+        <theme id="sncf" name="Réseau ferroviaire" collapsed="false" icon="fas fa-train">
+            <layer id="trafic_ferroviaire"
+                name="Tronçons SNCF"
+                type="geojson"
+                url="https://geobretagne.fr/geoserver/sncf/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=sncf:trafic_ferroviaire&amp;outputFormat=application/json&amp;srsName=EPSG:4326&amp;bbox=-5.2,47.2,-1,48.95,EPSG:4326"
+                queryable="true"
+                fields="Design,LIBELLE,CODE_LIGNE"
+                aliases="Tronçon,Ligne,Code de ligne"
+                visible="false"
+                searchable="true"
+                searchengine="fuse"
+                fusesearchkeys="Design,LIBELLE,CODE_LIGNE"
+                fusesearchresult="{{Design}} ({{CODE_LIGNE}})"
+                attribution="SNCF Réseau via GéoBretagne" />
+            <layer id="ligne_ferroviaire"
+                name="Lignes SNCF par statut"
+                type="customlayer"
+                vectorlegend="true"
+                url="demo/customlayers/ligne_ferroviaire.js"
+                queryable="true"
+                fields="code_ligne,statut,pkd,pkf"
+                aliases="Code de ligne,Statut,PK de début,PK de fin"
+                visible="true"
+                searchable="true"
+                searchengine="fuse"
+                fusesearchkeys="code_ligne,statut"
+                fusesearchresult="Ligne {{code_ligne}} – {{statut}} (PK {{pkd}} à {{pkf}})"
+                attribution="SNCF Réseau via GéoBretagne" />
+        </theme>
     </themes>
 </config>
